@@ -26,7 +26,9 @@ a{color:inherit;text-underline-offset:.22em}
 :focus-visible{outline:3px solid var(--rust);outline-offset:5px}
 figure{margin:0 0 20px;background:#f3e1be;line-height:0;width:100%;overflow:hidden}
 canvas{width:100%;height:auto}
-h2{font-size:clamp(32px,4vw,47px)}
+h2{font-size:clamp(32px,4vw,47px);display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 16px}
+h2 span{font:600 clamp(16px,1.6vw,20px)/1.2 system-ui,sans-serif;letter-spacing:-.02em}
+@media(max-width:940px){h2{flex-direction:column}}
 p{margin:7px 0 14px;max-width:40ch}
 .action{margin-top:auto;display:inline-flex;gap:8px;align-items:center;letter-spacing:.06em;color:var(--rust)}
 .arrow{font-size:21px;font-weight:500;line-height:1}
@@ -143,14 +145,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <section>
   <a class="tool" href="./manana/">
     <figure aria-hidden="true"><canvas id="arenal" width="992" height="480"></canvas></figure>
-    <h2>Mañana</h2>
-    <p data-es="Convierte tus planes en un itinerario en PDF o comparte el programa del día por WhatsApp.">Turn a few lines of plans into a printable itinerary, or send a single day by WhatsApp.</p>
+    <h2>Mañana <span data-es="Creador de itinerarios">Itinerary Builder</span></h2>
+    <p data-es="Convierte tus planes en un itinerario en PDF o comparte el programa del día por WhatsApp.">Turn your plans into a printable PDF, or copy a single day for WhatsApp.</p>
     <span class="action"><span data-es="Crear itinerario">Build an itinerary</span> <span class="arrow" aria-hidden="true">→</span></span>
   </a>
   <a class="tool" href="./postales/">
     <figure aria-hidden="true"><canvas id="manuel" width="992" height="480"></canvas></figure>
-    <h2>Postales</h2>
-    <p data-es="Elige un paisaje de Costa Rica y la hora del día. Añade un saludo y guarda tu postal ilustrada.">Pick a Costa Rican landscape and a time of day. Add a greeting and save your illustrated postcard.</p>
+    <h2>Postales <span data-es="Creador de postales">Postcard Maker</span></h2>
+    <p data-es="Elige un paisaje de Costa Rica y la hora del día. Añade un saludo y guarda tu postal ilustrada.">Choose a Costa Rican scene, add a greeting and save your illustration as a PNG.</p>
     <span class="action"><span data-es="Crear postal">Make a postcard</span> <span class="arrow" aria-hidden="true">→</span></span>
   </a>
 </section>
