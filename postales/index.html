@@ -191,7 +191,7 @@ en:{project:'Costa Rica Postcard Maker',place:'Destination',light:'Light',day:'D
  alt:{arenal:'Arenal volcano above its lake, with a toucan in the foreground',guanacaste:'Pacific surf in Guanacaste under palms, with headlands and a small sailboat',monteverde:'A hanging footbridge across a misty ravine in the Monteverde cloud forest','manuel-antonio':'A white-faced capuchin on a branch above the curved sand cove, narrow neck and jungle headland of Manuel Antonio'},by:'Postcard',says:'reading'},
 es:{project:'Creador de postales de Costa Rica',place:'Destino',light:'Luz',day:'De día',gold:'Atardecer',night:'De noche',greet:'Saludo',shuffle:'Otra versión',view:'Ver grande',save:'Guardar PNG',close:'Cerrar',lang:'Idioma',hint:'Mantené presionada la imagen, o hacé clic derecho, para guardarla o copiarla.',saved:'Descarga de la postal iniciada.',print:'Nueva impresión',
  alt:{arenal:'El volcán Arenal sobre su lago, con un tucán en primer plano',guanacaste:'Olas del Pacífico en Guanacaste bajo las palmeras, con puntas rocosas y un velero pequeño',monteverde:'Un puente colgante sobre un cañón con neblina en el bosque nuboso de Monteverde','manuel-antonio':'Un mono cariblanco en una rama, sobre la ensenada de arena, el istmo angosto y la punta cubierta de selva de Manuel Antonio'},by:'Postal',says:'con el texto'}};
-let S={place:'arenal',light:'gold',words:'Pura vida',seed:417,lang:'en'};
+let S={place:'arenal',light:'gold',words:'Pura vida',seed:417,lang:new URLSearchParams(location.search).get('lang') === 'es' ? 'es' : 'en'};
 const $=i=>document.getElementById(i);
 
 /* ---------- inks: one palette per place and hour ---------- */

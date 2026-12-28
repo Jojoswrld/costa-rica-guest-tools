@@ -1007,7 +1007,7 @@ $('view').onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; 
 
 /* start: fonts first, so that every measurement is right */
 const fontsReady = Promise.all(['r', 'b', 'd'].map(f => document.fonts.load(fontCss(f, 20), 'Mañana')));
-function start(d) { const s = d && d.st; if (d && Array.isArray(d.past)) past = d.past; st = s && Array.isArray(s.days) ? s : demo('en', 'manuel', tomorrowCR()); if (d && d.paste) $('paste').value = d.paste;
+function start(d) { const s = d && d.st; if (d && Array.isArray(d.past)) past = d.past; st = s && Array.isArray(s.days) ? s : demo(new URLSearchParams(location.search).get('lang') === 'es' ? 'es' : 'en', 'manuel', tomorrowCR()); if (d && d.paste) $('paste').value = d.paste;
   fontsReady.catch(() => 0).then(() => { draw(); for (const k in SCENES) { const c = $('s-' + k).firstElementChild; c.width = 480; c.height = 200; c.getContext('2d').drawImage(art(k, 2), 0, k === 'manuel' ? 130 : 110, AW * 2, AW * 2 * 200 / 480, 0, 0, 480, 200); } }); }
 start();
 
