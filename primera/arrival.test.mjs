@@ -103,7 +103,7 @@ test("45 minutes fits, 44 is tight, and a tour before all slots has no suggested
   assert.equal(clash("08:00"), false);
 });
 
-test("an individual arriving after midnight can request an earlier or takeaway breakfast", () => {
+test("a solo traveler can state a time or ask about takeaway after midnight", () => {
   const { S, message, missing } = arrival();
   assert.equal(missing().length, 3);
   Object.assign(S, {eta:"00:10", how:"transfer", n:1, bf:"07:30", tour:"07:45"});
@@ -111,11 +111,11 @@ test("an individual arriving after midnight can request an earlier or takeaway b
   const en = plain(message("en"));
   const es = plain(message("es"));
   assert.match(en, /just me.*private transfer.*12:10 am.*after midnight/);
-  assert.match(en, /Could I have breakfast at 7:30 am/);
-  assert.match(en, /earlier or to go/);
+  assert.match(en, /I'd like breakfast at 7:30 am on my first morning, please/);
+  assert.match(en, /My tour pickup is at 7:45 am/);
   assert.match(es, /transporte privado.*12:10 a\. m\..*medianoche/);
   assert.match(es, /me recogen a las 7:45 a\. m\./);
-  assert.match(es, /para llevar/);
+  assert.match(es, /Me gustaría desayunar a las 7:30/);
   S.bf = "togo";
   assert.match(message("en"), /Would breakfast to go be possible\?/);
   assert.doesNotMatch(message("es"), /m\.\./);
@@ -135,4 +135,18 @@ test("a group with an unknown arrival time can ask for a time or skip breakfast 
   assert.match(message("es"), /no vamos a desayunar/);
   Object.assign(S, {eta:"13:05", unsure:false, how:"car"});
   assert.match(plain(message("es")), /a la 1:05 p\. m\./);
+});
+
+test("an offered breakfast is a choice, with no question or confirmation request", () => {
+  const { S, message } = arrival("?slots=0800-0900-1000");
+  for (const n of [1, 4]) for (const bf of S.slots) for (const tour of ["", "07:45", "11:00"]) {
+    Object.assign(S, {n, bf, tour, eta:"15:30", how:"car"});
+    const en = plain(message("en")), es = plain(message("es"));
+    const hour = Number(bf.slice(0, 2));
+    assert.ok(en.includes((n===1 ? "I'd" : "We'd") + " like breakfast at " + hour + " am on " + (n===1?"my":"our") + " first morning, please."));
+    assert.ok(es.includes((n===1 ? "Me" : "Nos") + " gustaría desayunar a las " + hour + " a. m. la primera mañana, por favor."));
+    assert.doesNotMatch(en + es, /[¿?]|confirm|if that works|possible|si se puede/i);
+    assert.ok(en.endsWith("Thank you!"));
+    assert.ok(es.endsWith("¡Muchas gracias!"));
+  }
 });

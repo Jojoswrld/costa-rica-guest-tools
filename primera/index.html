@@ -522,8 +522,8 @@ footer{background:var(--ink);color:var(--cream);padding:26px clamp(16px,4vw,56px
  <h2 id="q-bf"><i-en>First breakfast</i-en><i-es>El primer desayuno</i-es></h2>
  <p class="note" id="bfOff" hidden><i-en>Your host isn't offering breakfast here, so your message covers your arrival only.</i-en><i-es>Su anfitrión no ofrece desayuno por este medio, así que el mensaje solo incluye su llegada.</i-es></p>
  <div id="bfOn">
- <p class="note" id="bfSample"><i-en><b>These hours are examples.</b> Your host hasn't set them. Pick what you'd like and ask them to confirm.</i-en><i-es><b>Estos horarios son ejemplos.</b> Su anfitrión no los ha definido. Escoja el que prefiera y pídale que se lo confirme.</i-es></p>
- <p class="note" id="bfHost" hidden><i-en>These are the times your host offers. Your choice is a request until they confirm it.</i-en><i-es>Estos son los horarios que ofrece su anfitrión. Su elección es una solicitud hasta que se la confirme.</i-es></p>
+ <p class="note" id="bfSample"><i-en><b>These hours are examples.</b> Your host hasn't set them, so the real times may be different.</i-en><i-es><b>Estos horarios son ejemplos.</b> Su anfitrión no los ha definido, así que los reales pueden ser otros.</i-es></p>
+ <p class="note" id="bfHost" hidden><i-en>These are the times your host offers. Pick the one you'd like.</i-en><i-es>Estos son los horarios que ofrece su anfitrión. Escoja el que prefiera.</i-es></p>
  <div class="grid" id="slots" role="radiogroup" aria-labelledby="q-bf"></div>
  <div class="gap" style="margin-top:24px">
   <label class="lab" for="tour"><i-en>Early tour that morning? Add your pickup time (optional)</i-en><i-es>¿Tiene tour temprano ese día? Ponga la hora en que lo recogen (opcional)</i-es></label>
@@ -540,7 +540,7 @@ footer{background:var(--ink);color:var(--cream);padding:26px clamp(16px,4vw,56px
  <button class="btn main" id="copyMsg"><i-en>Copy message</i-en><i-es>Copiar mensaje</i-es></button>
  <p class="status" id="msgStatus" role="status"></p>
  <div id="msgFall" hidden><label for="msgText"><i-en>Press and hold the text, or press Ctrl or Cmd + C, to copy it.</i-en><i-es>Mantenga presionado el texto, o use Ctrl o Cmd + C, para copiarlo.</i-es></label><textarea id="msgText" readonly></textarea></div>
- <p class="hint"><i-en>Nothing is sent or booked from this page. Paste the message to your host and wait for their reply.</i-en><i-es>Desde esta página no se envía ni se reserva nada. Pegue el mensaje en el chat con su anfitrión y espere su respuesta.</i-es></p>
+ <p class="hint"><i-en>Nothing is sent or booked from this page. You paste the message into the chat with your host yourself.</i-en><i-es>Desde esta página no se envía ni se reserva nada. Usted pega el mensaje en el chat con su anfitrión.</i-es></p>
  <button class="link" id="reset"><i-en>Start over</i-en><i-es>Empezar de nuevo</i-es></button>
  <button class="link" id="backHostEnd" hidden><i-en>Back to host</i-en><i-es>Volver al anfitrión</i-es></button>
 </div></section>
@@ -550,7 +550,7 @@ footer{background:var(--ink);color:var(--cream);padding:26px clamp(16px,4vw,56px
 <div id="host" hidden>
 <div class="lead"><div class="in">
  <h2><i-en>Set breakfast once, share one link.</i-en><i-es>Defina el desayuno y comparta un solo enlace.</i-es></h2>
- <p><i-en>Guests who open your link see only the times you offer. You confirm each request yourself.</i-en><i-es>Quien abra su enlace ve solo los horarios que usted ofrece. Usted confirma cada solicitud.</i-es></p>
+ <p><i-en>Guests who open your link see only the times you offer. Their message tells you which one they'd like.</i-en><i-es>Quien abra su enlace ve solo los horarios que usted ofrece. En el mensaje le dicen cuál prefieren.</i-es></p>
 </div></div>
 <section><div class="in">
  <h2 id="h-on"><i-en>Do you offer breakfast?</i-en><i-es>¿Ofrece desayuno?</i-es></h2>
@@ -671,13 +671,13 @@ function message(l){
   out.push(a);
   const rec=one?'me recogen':'nos recogen';
   if(S.offer){
-   if(isSlot()){let b=`¿Sería posible desayunar ${aLas(S.bf)} la primera mañana?`;
-    if(tour)b+=clash(S.bf)?` Para el tour ${rec} ${aLas(S.tour)}, entonces ${one?'me':'nos'} serviría algo más temprano o para llevar, si se puede.`:` Para el tour ${rec} ${aLas(S.tour)}.`;out.push(b)}
+   if(isSlot()){let b=`${one?'Me':'Nos'} gustaría desayunar ${aLas(S.bf)} la primera mañana, por favor.`;
+    if(tour)b+=` Para el tour ${rec} ${aLas(S.tour)}.`;out.push(b)}
    if(S.bf==='ask')out.push(tour?`Para el tour de la primera mañana ${rec} ${aLas(S.tour)}. ¿A qué hora podría ser el desayuno?`:'¿A qué hora podría ser el desayuno la primera mañana?');
    if(S.bf==='togo')out.push(`La primera mañana ${rec} para el tour ${aLas(S.tour)}. ¿Se podría tener el desayuno para llevar?`);
-   if(S.bf==='skip')out.push(`La primera mañana no ${one?'voy':'vamos'} a desayunar ahí, gracias.`+(tour?` Para el tour ${rec} ${aLas(S.tour)}.`:''));
+   if(S.bf==='skip')out.push(`La primera mañana no ${one?'voy':'vamos'} a desayunar ahí.`+(tour?` Para el tour ${rec} ${aLas(S.tour)}.`:''));
   }
-  out.push(S.offer&&S.bf&&S.bf!=='skip'?'¿Me confirma, por favor? ¡Muchas gracias!':'Si necesita algún otro dato, me avisa. ¡Muchas gracias!');
+  out.push('¡Muchas gracias!');
  }else{
   out.push(`Hi! Here's ${one?'my':'our'} plan for the first night in La Fortuna.`);
   let a=one?"It's just me":`There are ${S.n} of us`;
@@ -688,15 +688,15 @@ function message(l){
   out.push(a);
   const pick=`${one?'my':'our'} tour pickup is at ${T(S.tour||'00:00')}`,Pick=pick[0].toUpperCase()+pick.slice(1);
   if(S.offer){
-   if(isSlot()){let b=`Could ${one?'I':'we'} have breakfast at ${T(S.bf)} on the first morning?`;
-    if(tour)b+=clash(S.bf)?` ${Pick}, so something earlier or to go would help if that's possible.`:` ${Pick}.`;out.push(b)}
+   if(isSlot()){let b=`${one?"I'd":"We'd"} like breakfast at ${T(S.bf)} on ${one?'my':'our'} first morning, please.`;
+    if(tour)b+=` ${Pick}.`;out.push(b)}
    if(S.bf==='ask')out.push(tour?`${Pick} on the first morning. What time could breakfast be?`:'What time could breakfast be on the first morning?');
    if(S.bf==='togo')out.push(`${Pick} on the first morning. Would breakfast to go be possible?`);
-   if(S.bf==='skip')out.push(`${one?"I'll":"We'll"} skip breakfast on the first morning, thank you.`+(tour?` ${Pick}.`:''));
+   if(S.bf==='skip')out.push(`${one?"I'll":"We'll"} skip breakfast on the first morning.`+(tour?` ${Pick}.`:''));
   }
-  out.push(S.offer&&S.bf&&S.bf!=='skip'?'Please let me know if that works. Thank you!':'Please let me know if you need anything else. Thank you!');
+  out.push('Thank you!');
  }
- return out.join('\n\n').replace(/m\.\./g,'m.');
+ return out.join('\n\n').replace(/:00(?=\u00a0)/g,'').replace(/m\.\./g,'m.');
 }
 const missing=()=>[!S.eta&&!S.unsure&&['q-eta','eta','your arrival time','la hora de llegada'],!S.how&&['q-how','how-car','how you are getting here','cómo viene'],S.offer&&!S.bf&&['q-bf','bf-ask','breakfast','el desayuno']].filter(Boolean);
 
